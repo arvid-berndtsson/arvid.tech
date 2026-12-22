@@ -8,8 +8,6 @@ export interface SiteConfig {
   email: string;
   location: string;
   logo: string;
-  /** Portrait used on the home page and in structured data */
-  portrait: string;
   spotlight?: {
     text: string;
     href: string;
@@ -46,7 +44,6 @@ export const siteConfig: SiteConfig = {
   email: "hej@arvid.tech",
   location: "Malmö & Varberg, Sweden",
   logo: "/logo.svg",
-  portrait: "/hero-arvid.webp",
   social: {
     github: "https://github.com/arvid-berndtsson",
     linkedin: "https://linkedin.com/in/arvid-berndtsson",

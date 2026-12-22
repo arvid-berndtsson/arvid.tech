@@ -64,14 +64,6 @@ test("projects should appear once and be filterable", async ({ page }) => {
   await expect(visible).toHaveCount(total);
 });
 
-test("home should show the current role and a portrait", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByTestId("current-role")).toContainText(
-    "Head of Information Security",
-  );
-  await expect(page.getByRole("img", { name: /portrait of/i })).toBeVisible();
-});
-
 test("posts should link to related posts and have their own share image", async ({
   page,
   request,

@@ -8,7 +8,6 @@ import { buttonVariants } from '../components/ui/button';
 import { ContentCard } from '../components/ContentCard';
 import { toBlogSlug } from '../lib/content-slugs';
 import { toImageSrc } from '../lib/content-images';
-import { getCurrentRole } from '../lib/experiences';
 
 const allPosts = await getCollection('blog');
 const sortedPosts = allPosts
@@ -20,8 +19,6 @@ const featuredProjects = allProjects
   .filter((p) => p.data.featured === true)
   .sort((a, b) => b.data.updatedDate.valueOf() - a.data.updatedDate.valueOf())
   .slice(0, 4);
-
-const currentRole = getCurrentRole(await getCollection('experiences'));
 
 const recentRecommendations = getRecentRecommendations(3);
 
@@ -49,21 +46,13 @@ const linkAccent =
       </div>
 
       <ContentContainer>
-        <div class="relative flex flex-col-reverse gap-10 lg:flex-row lg:items-center lg:justify-between">
-        <div class="min-w-0">
-        <h1 class="animate-fade-in-up stagger-1 text-5xl sm:text-6xl md:text-7xl font-bold tracking-tighter text-foreground leading-[0.95]">
+        <div class="relative">
+        <h1 class="animate-fade-in-up stagger-1 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-foreground leading-[0.95]">
           {siteConfig.name}
         </h1>
         <p class="animate-fade-in-up stagger-2 mt-4 text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight">
           <span class="gradient-text">{siteConfig.title}</span>
         </p>
-        {currentRole && (
-          <p class="animate-fade-in-up stagger-2 mt-4 text-lg text-foreground">
-            <a href={`/experiences/${currentRole.id}`} class={linkAccent} data-testid="current-role">
-              {currentRole.data.role} at {currentRole.data.company}
-            </a>
-          </p>
-        )}
         <p class="animate-fade-in-up stagger-3 mt-6 text-lg sm:text-xl text-gray-600 dark:text-muted-foreground max-w-2xl leading-relaxed">
           {siteConfig.descriptionHero ?? siteConfig.description}
         </p>
@@ -78,15 +67,6 @@ const linkAccent =
             Get in touch
           </a>
         </div>
-        </div>
-        <img
-          src={siteConfig.portrait}
-          alt={`Portrait of ${siteConfig.name}`}
-          width="1000"
-          height="1000"
-          fetchpriority="high"
-          class="animate-fade-in-up stagger-2 h-32 w-32 shrink-0 rounded-full object-cover shadow-lg sm:h-40 sm:w-40 lg:h-72 lg:w-72"
-        />
         </div>
       </ContentContainer>
     </section>

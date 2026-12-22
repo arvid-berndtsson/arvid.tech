@@ -53,7 +53,7 @@ const personData = {
   "@type": "Person",
   "name": siteConfig.name,
   "url": siteUrl,
-  "image": new URL(siteConfig.portrait, siteUrl).toString(),
+  "image": new URL(siteConfig.ogImage, siteUrl).toString(),
   "sameAs": [
     siteConfig.social.github,
     siteConfig.social.linkedin,
