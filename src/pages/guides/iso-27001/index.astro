@@ -10,6 +10,16 @@ const guides = (await getCollection('guides', ({ id }) => id.startsWith('iso-270
 const description =
   'A practical guide to ISO/IEC 27001:2022: what the standard asks for, how the parts fit together, and where to start.';
 
+const clauses = [
+  { name: '4. Context', text: 'What affects you, who has requirements on you, and what the system covers.' },
+  { name: '5. Leadership', text: 'Top management sets the direction, approves the policy and assigns responsibility.' },
+  { name: '6. Planning', text: 'You assess risks, decide how to treat them, set objectives and plan changes.' },
+  { name: '7. Support', text: 'You have the resources, competence, awareness, communication and documents you need.' },
+  { name: '8. Operation', text: 'You carry out the plans, and repeat the risk assessment when needed.' },
+  { name: '9. Evaluation', text: 'You measure, audit and review whether it works.' },
+  { name: '10. Improvement', text: 'You fix what is wrong, deal with the cause and keep improving.' },
+];
+
 const itemListData = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -48,6 +58,19 @@ const itemListData = {
             <strong>Clauses 4 to 10</strong> are the requirements for the management system: context and scope, leadership,
             planning, support, operation, evaluation and improvement. You can't leave any of them out if you want a certificate.
           </p>
+          <table>
+            <thead>
+              <tr><th scope="col">Clause</th><th scope="col">What it asks, in short</th></tr>
+            </thead>
+            <tbody>
+              {clauses.map((clause) => (
+                <tr>
+                  <td>{clause.name}</td>
+                  <td>{clause.text}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           <p>
             <strong>Annex A</strong> is a reference list of 93 controls in four themes: 37 organizational, 8 people,
             14 physical and 34 technological. You choose controls based on your risks and explain the ones you leave out.
@@ -59,17 +82,61 @@ const itemListData = {
 
           <h2>A sensible order</h2>
           <ol>
-            <li>Agree with leadership why you are doing this, and what the scope is.</li>
-            <li>Decide how you assess risk, then do the first assessment.</li>
-            <li>Choose controls and write the Statement of Applicability.</li>
-            <li>Put the controls to work, and collect evidence as you go.</li>
-            <li>Run an internal audit and a management review.</li>
-            <li>Fix what you found, then bring in the certification body.</li>
+            <li><a href="/guides/iso-27001/scope-and-leadership">Agree with leadership</a> why you are doing this, and what the scope is.</li>
+            <li>Decide how you assess risk, then do the first <a href="/guides/iso-27001/risk-assessment">risk assessment</a>.</li>
+            <li>Choose <a href="/guides/iso-27001/annex-a-controls">controls</a> and write the <a href="/guides/iso-27001/statement-of-applicability">Statement of Applicability</a>.</li>
+            <li>Write the <a href="/guides/iso-27001/policies-and-documents">policies</a> you need, put the controls to work, and <a href="/guides/iso-27001/evidence-and-measurement">collect evidence</a> as you go.</li>
+            <li>Run an <a href="/guides/iso-27001/internal-audit-and-management-review">internal audit and a management review</a>.</li>
+            <li>Fix what you found, then <a href="/guides/iso-27001/audit-preparation">bring in the certification body</a>.</li>
           </ol>
+          <p>
+            You will go back and forth. The risk assessment often shows that the scope was unclear, and writing a policy often
+            shows that nobody owns the question. That is normal, and it is easier to fix before the audit than during it.
+          </p>
+
+          <h2>Who needs to be involved</h2>
+          <p>One person can coordinate the work, but not do all of it. These roles usually have a part:</p>
+          <ul>
+            <li><strong>Top management</strong> decides on scope, risk levels and resources, and takes part in the review.</li>
+            <li><strong>The person responsible for the system</strong> keeps the parts together and reports how it is going.</li>
+            <li><strong>Risk and control owners</strong> make decisions in their own areas, and make sure the controls are followed.</li>
+            <li><strong>IT and engineering</strong> run most of the technical controls.</li>
+            <li><strong>HR, legal and purchasing</strong> handle employment, contracts and suppliers.</li>
+            <li><strong>Everyone else</strong> follows the rules that affect them, and reports when something looks wrong.</li>
+          </ul>
+
+          <h2>Common questions</h2>
+          <h3>Do you have to be certified?</h3>
+          <p>
+            No. You can use the standard without a certificate. Certification makes sense when customers ask for it, or when
+            you want someone independent to check your work.
+          </p>
+          <h3>How long does it take?</h3>
+          <p>
+            It depends on your size, your scope and what you already have. The routines also need to run for a while before an
+            audit, because the auditor wants to see that they are used. Be careful with anyone who promises a date before they
+            have seen how you work.
+          </p>
+          <h3>What is the difference between ISO 27001 and ISO 27002?</h3>
+          <p>
+            ISO 27001 has the requirements, and is the one you can be certified against. ISO 27002 explains how the controls in
+            Annex A can be implemented. It is guidance, so you don't have to follow it word for word.
+          </p>
+          <h3>How does it compare with SOC 2?</h3>
+          <p>
+            ISO 27001 leads to a certificate for a management system. SOC 2 leads to a report where an independent auditor
+            describes and tests your controls against a set of criteria. Much of the underlying work is the same, so controls
+            and evidence can often be used for both.
+          </p>
+          <h3>Does a certificate mean that you are secure?</h3>
+          <p>
+            Not by itself. It means that you have a working way to find risks, handle them and improve, within the scope of the
+            certificate. When you read someone else's certificate, check the scope and ask for the Statement of Applicability.
+          </p>
         </ProseContent>
 
         <section class="mt-12" aria-labelledby="guide-parts-heading">
-          <h2 id="guide-parts-heading" class="text-2xl font-bold tracking-tight mb-4">Read more</h2>
+          <h2 id="guide-parts-heading" class="text-2xl font-bold tracking-tight mb-4">All chapters</h2>
           <ol class="space-y-4" role="list">
             {guides.map((guide) => (
               <li class="rounded-xl border border-border/60 p-4">

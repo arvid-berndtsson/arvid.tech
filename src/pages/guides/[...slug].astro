@@ -6,18 +6,19 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
   const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
-  return guides.map((guide) => ({
+  return guides.map((guide, index) => ({
     params: { slug: guide.id },
-    props: { guide, others: guides.filter((other) => other.id !== guide.id) },
+    props: { guide, others: guides.filter((other) => other.id !== guide.id), next: guides[index + 1] },
   }));
 }
 
 interface Props {
   guide: CollectionEntry<'guides'>;
   others: CollectionEntry<'guides'>[];
+  next?: CollectionEntry<'guides'>;
 }
 
-const { guide, others } = Astro.props;
+const { guide, others, next } = Astro.props;
 const { Content } = await render(guide);
 const linkClass = 'font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4';
 ---
@@ -45,6 +46,12 @@ const linkClass = 'font-semibold text-foreground underline decoration-orange-500
         <ProseContent>
           <Content />
         </ProseContent>
+
+        {next && (
+          <p class="mt-14 text-lg">
+            Next chapter: <a href={`/guides/${next.id}`} class={linkClass}>{next.data.title}</a>
+          </p>
+        )}
 
         <nav class="mt-14 border-t border-border/60 pt-8" aria-labelledby="more-guides-heading">
           <h2 id="more-guides-heading" class="text-2xl font-bold tracking-tight mb-4">More in this guide</h2>

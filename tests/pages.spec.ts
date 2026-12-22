@@ -9,6 +9,10 @@ const pages = [
     path: "/guides/iso-27001/risk-assessment",
     heading: "How to run an ISO 27001 risk assessment",
   },
+  {
+    path: "/guides/iso-27001/annex-a-controls",
+    heading: "A guide to the ISO 27001 Annex A controls",
+  },
   { path: "/now", heading: "Now" },
   { path: "/projects", heading: "Projects" },
 ];
@@ -37,6 +41,38 @@ for (const { path, heading } of pages) {
     expect(overflows).toBe(false);
   });
 }
+
+test("ISO 27001 guide should link to every chapter in order", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/guides/iso-27001");
+  const chapters = page
+    .getByRole("region", { name: "All chapters" })
+    .getByRole("listitem")
+    .getByRole("link");
+  await expect(chapters).toHaveCount(8);
+  await expect(chapters.first()).toHaveAttribute(
+    "href",
+    "/guides/iso-27001/scope-and-leadership",
+  );
+
+  const hrefs = await chapters.evaluateAll((links) =>
+    links.map((link) => link.getAttribute("href") ?? ""),
+  );
+  for (const href of hrefs) {
+    const response = await page.goto(href);
+    expect(response?.ok()).toBe(true);
+    const overflows = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflows, `${href} should fit a phone screen`).toBe(false);
+  }
+
+  await page.goto(hrefs[0]);
+  await page.getByText("Next chapter:").getByRole("link").click();
+  await expect(page).toHaveURL(/risk-assessment/);
+});
 
 test("security research should list security posts", async ({ page }) => {
   await page.goto("/security-research");
