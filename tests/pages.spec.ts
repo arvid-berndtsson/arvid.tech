@@ -83,3 +83,21 @@ test("posts should link to related posts and have their own share image", async 
   );
   expect(response.headers()["content-type"]).toBe("image/png");
 });
+
+test("structured data should point to a real profile image", async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  await page.goto("/");
+  const blocks = await page
+    .locator('script[type="application/ld+json"]')
+    .allTextContents();
+  const person = blocks
+    .map((block) => JSON.parse(block))
+    .find((data) => data["@type"] === "Person");
+  const response = await request.get(
+    `${baseURL}${new URL(person.image).pathname}`,
+  );
+  expect(response.ok()).toBe(true);
+});

@@ -8,6 +8,7 @@ export interface SiteConfig {
   email: string;
   location: string;
   logo: string;
+  ogImage: string;
   spotlight?: {
     text: string;
     href: string;
@@ -44,6 +45,7 @@ export const siteConfig: SiteConfig = {
   email: "hej@arvid.tech",
   location: "Malmö & Varberg, Sweden",
   logo: "/logo.svg",
+  ogImage: "/og-image.png",
   social: {
     github: "https://github.com/arvid-berndtsson",
     linkedin: "https://linkedin.com/in/arvid-berndtsson",
