@@ -1,7 +1,7 @@
 ---
 title: "How to write a Statement of Applicability"
 summary: "What ISO 27001 requires in a Statement of Applicability, a table layout you can copy, and the mistakes that cause problems in an audit."
-order: 2
+order: 3
 updatedDate: 2026-12-22
 ---
 
@@ -33,6 +33,18 @@ A spreadsheet or a table in your compliance tool is enough. One row per control 
 
 Only the first four are needed to answer the standard. Owner and reference are optional, but they make the document useful outside the audit.
 
+Filled in, it can look like this:
+
+| Control | Decision | Justification |
+| --- | --- | --- |
+| 5.23 Information security for use of cloud services | Applicable, in place | Treats risk R-12, misconfigured cloud storage |
+| 8.13 Information backup | Applicable, partly in place | Treats risk R-04, lost customer data, and required by customer contracts |
+| 8.30 Outsourced development | Excluded | All development is done by our own employees |
+
+Here, the applicable and status columns are combined to save space.
+
+If an excluded control becomes relevant, for example because you hire a development agency, the row has to change.
+
 ## Writing good justifications
 
 A justification should make sense to someone who wasn't in the room. Compare these two for the same control:
@@ -55,3 +67,5 @@ Exclusions need the same care. "We have no data centre or server room, and equip
 - Every treated risk points to at least one control in the SoA.
 - The status of each control matches what you can show today.
 - The risk treatment plan covers everything that isn't fully implemented.
+
+For an overview of what the controls cover, see the [guide to Annex A](/guides/iso-27001/annex-a-controls).

@@ -1,7 +1,7 @@
 ---
 title: "How to run an ISO 27001 risk assessment"
 summary: "A simple risk assessment method that meets ISO 27001: set the criteria, find the risks, score them, decide what to do and get the decisions approved."
-order: 1
+order: 2
 updatedDate: 2026-12-22
 ---
 
@@ -37,6 +37,21 @@ Pick an owner who has the authority to do something about the risk. That is ofte
 ## 3. Analyse and evaluate
 
 Score each risk, compare it with your acceptance level and put the risks in order. Note the reasoning in a sentence, because you will need it when you review the score next time.
+
+Here is a complete example, using the scale above:
+
+| Field | Example |
+| --- | --- |
+| Risk | A former employee keeps access to the code repository, which leads to leaked source code |
+| Owner | Head of engineering |
+| Existing controls | Accounts are removed manually when someone leaves |
+| Likelihood | 3, because a manual step has been missed before |
+| Consequence | 4, because source code and some customer settings could leak |
+| Score | 12, above the acceptance level of 8 |
+| Decision | Reduce: single sign-on for the repository, and a quarterly access review |
+| Score afterwards | 4, with likelihood 1 and consequence 4 |
+
+Multiplying the two numbers is common but not required. If you do, look separately at risks with low likelihood and very high consequence, because the score can make them look harmless.
 
 ## 4. Decide on treatment
 
