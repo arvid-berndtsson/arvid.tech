@@ -13,6 +13,10 @@ ${siteConfig.description}
 - [About](/about.md)
 - [Blog](/blog.md)
 - [Projects](/projects)
+- [Security](/security)
+- [Security research](/security-research)
+- [ISO 27001 guide](/guides/iso-27001)
+- [Now](/now)
 - [Experiences](/experiences)
 - [Search](/search)
 

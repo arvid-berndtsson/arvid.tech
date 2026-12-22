@@ -6,6 +6,8 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { siteConfig } from '../../config/site';
 import { assertUniqueBlogSlugs, toBlogSlug } from '../../lib/content-slugs';
 import { toImageSrc } from '../../lib/content-images';
+import { ContentCard } from '../../components/ContentCard';
+import { getRelatedPosts } from '../../lib/related-posts';
 
 export const prerender = true;
 
@@ -14,15 +16,16 @@ export async function getStaticPaths() {
   assertUniqueBlogSlugs(posts.map((post) => post.id));
   return posts.map((post) => ({
     params: { slug: toBlogSlug(post.id) },
-    props: { post },
+    props: { post, relatedPosts: getRelatedPosts(post, posts) },
   }));
 }
 
 interface Props {
   post: CollectionEntry<'blog'>;
+  relatedPosts: CollectionEntry<'blog'>[];
 }
 
-const { post } = Astro.props;
+const { post, relatedPosts } = Astro.props;
 const { Content } = await render(post);
 const authorName = Array.isArray(post.data.author)
   ? post.data.author[0]
@@ -40,7 +43,7 @@ const coverImageCredit = post.data.coverImageCreditName && post.data.coverImageC
 <BaseLayout
   title={`${post.data.title} - Arvid Berndtsson`}
   description={post.data.summary || post.data.excerpt || ''}
-  image={coverImage}
+  image={coverImage ?? `/og/blog/${toBlogSlug(post.id)}.png`}
   type="article"
   publishedTime={post.data.date}
   author={authorName || siteConfig.name}
@@ -119,5 +122,30 @@ const coverImageCredit = post.data.coverImageCreditName && post.data.coverImageC
         <Content />
       </ProseContent>
     </ContentContainer>
+
+    {relatedPosts.length > 0 && (
+      <ContentContainer>
+        <section class="mt-16 border-t border-border/60 pt-10" aria-labelledby="related-posts-heading" data-pagefind-ignore>
+          <h2 id="related-posts-heading" class="text-2xl font-bold tracking-tight text-foreground mb-6">
+            Related posts
+          </h2>
+          <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+            {relatedPosts.map((related) => (
+              <li>
+                <ContentCard
+                  variant="post"
+                  slug={toBlogSlug(related.id)}
+                  title={related.data.title}
+                  summary={related.data.summary ?? undefined}
+                  date={related.data.date.toISOString()}
+                  titleLevel="h3"
+                  showExtraTags={false}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      </ContentContainer>
+    )}
   </div>
 </BaseLayout>

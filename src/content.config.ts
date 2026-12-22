@@ -56,6 +56,17 @@ const projectsCollection = defineCollection({
   }),
 });
 
+const guidesCollection = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./content/guides" }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    /** Position in the guide, starting at 1. */
+    order: z.number(),
+    updatedDate: z.date(),
+  }),
+});
+
 const experiencesCollection = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./content/experiences" }),
   schema: z.object({
@@ -123,6 +134,7 @@ const milestonesCollection = defineCollection({
 export const collections = {
   blog: blogCollection,
   projects: projectsCollection,
+  guides: guidesCollection,
   experiences: experiencesCollection,
   education: educationCollection,
   certifications: certificationsCollection,

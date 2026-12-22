@@ -8,7 +8,8 @@ export interface SiteConfig {
   email: string;
   location: string;
   logo: string;
-  ogImage: string;
+  /** Portrait used on the home page and in structured data */
+  portrait: string;
   spotlight?: {
     text: string;
     href: string;
@@ -45,7 +46,7 @@ export const siteConfig: SiteConfig = {
   email: "hej@arvid.tech",
   location: "Malmö & Varberg, Sweden",
   logo: "/logo.svg",
-  ogImage: "/og-image.png",
+  portrait: "/hero-arvid.webp",
   social: {
     github: "https://github.com/arvid-berndtsson",
     linkedin: "https://linkedin.com/in/arvid-berndtsson",
@@ -53,11 +54,17 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { name: "Blog", href: "/blog" },
     { name: "Projects", href: "/projects" },
+    { name: "Security", href: "/security" },
+    { name: "Research", href: "/security-research" },
     { name: "Experiences", href: "/experiences" },
     { name: "About", href: "/about" },
   ],
   footerNavigation: [
     { name: "About", href: "/about" },
+    { name: "Now", href: "/now" },
+    { name: "Security", href: "/security" },
+    { name: "Security research", href: "/security-research" },
+    { name: "ISO 27001 guide", href: "/guides/iso-27001" },
     { name: "Recommendations", href: "/recommendations" },
     { name: "Projects", href: "/projects" },
     { name: "Experience", href: "/experiences" },

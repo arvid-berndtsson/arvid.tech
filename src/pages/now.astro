@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentContainer from '../components/ContentContainer.astro';
+import { getCollection } from 'astro:content';
+import { NOW_NOTES } from '../../data/now';
+import { toBlogSlug } from '../lib/content-slugs';
+import { getCurrentRole } from '../lib/experiences';
+import { sortProjectsByUpdatedDate } from '../lib/projects';
+
+const currentRole = getCurrentRole(await getCollection('experiences'));
+const latestPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const activeProjects = sortProjectsByUpdatedDate(await getCollection('projects'))
+  .filter((project) => project.data.status === 'active')
+  .slice(0, 4);
+
+const headingClass = 'text-2xl font-semibold tracking-tight mb-4';
+const linkClass = 'font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4';
+const monthYear = (date: Date) => date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+---
+
+<BaseLayout
+  title="Now - Arvid Berndtsson"
+  description="What Arvid Berndtsson is working on now: current role, latest writing, and active projects."
+>
+  <div class="bg-background pt-8 pb-16">
+    <ContentContainer>
+      <header class="mb-10">
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4">Now</h1>
+        <p class="text-lg text-muted-foreground max-w-3xl">My current role, latest writing, and active projects.</p>
+      </header>
+
+      <div class="max-w-3xl space-y-12">
+        {NOW_NOTES.length > 0 && (
+          <section>
+            <h2 class={headingClass}>On my mind</h2>
+            <ul class="list-disc pl-5 space-y-2">{NOW_NOTES.map((note) => <li>{note}</li>)}</ul>
+          </section>
+        )}
+
+        {currentRole && (
+          <section>
+            <h2 class={headingClass}>Work</h2>
+            <p>
+              <a href={`/experiences/${currentRole.id}`} class={linkClass}>{currentRole.data.role} at {currentRole.data.company}</a>,
+              since {monthYear(currentRole.data.startDate)}.
+            </p>
+            <p class="mt-3 text-muted-foreground">{currentRole.data.summary}</p>
+          </section>
+        )}
+
+        <section>
+          <h2 class={headingClass}>Latest writing</h2>
+          <ul class="space-y-3">
+            {latestPosts.map((post) => (
+              <li>
+                <a href={`/blog/${toBlogSlug(post.id)}`} class={linkClass}>{post.data.title}</a>
+                <span class="text-muted-foreground"> ({monthYear(post.data.date)})</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 class={headingClass}>Active projects</h2>
+          <ul class="space-y-3">
+            {activeProjects.map((project) => (
+              <li>
+                <a href={`/projects/${project.id}`} class={linkClass}>{project.data.title}</a>
+                <p class="text-muted-foreground">{project.data.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </ContentContainer>
+  </div>
+</BaseLayout>

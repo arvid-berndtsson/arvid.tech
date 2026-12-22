@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ContentContainer from '../../../components/ContentContainer.astro';
+import ProseContent from '../../../components/ProseContent.astro';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides', ({ id }) => id.startsWith('iso-27001/')))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const description =
+  'A practical guide to ISO/IEC 27001:2022: what the standard asks for, how the parts fit together, and where to start.';
+
+const itemListData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'ISO 27001 guide',
+  itemListElement: guides.map((guide, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `https://arvid.tech/guides/${guide.id}`,
+    name: guide.data.title,
+  })),
+};
+---
+
+<BaseLayout
+  title="ISO 27001 Guide - Arvid Berndtsson"
+  description={description}
+  image="/og/guides.png"
+  structuredData={itemListData}
+>
+  <div class="bg-background pt-8 pb-16">
+    <ContentContainer>
+      <header class="mb-10">
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4">ISO 27001 in practice</h1>
+        <p class="text-lg text-muted-foreground max-w-3xl">{description}</p>
+      </header>
+
+      <div class="max-w-3xl">
+        <ProseContent>
+          <p>
+            ISO/IEC 27001 describes how to run an information security management system, or ISMS. In short: know what you
+            need to protect, decide how to handle the risks, do what you decided, and keep checking that it works.
+          </p>
+
+          <h2>How the standard is built</h2>
+          <p>
+            <strong>Clauses 4 to 10</strong> are the requirements for the management system: context and scope, leadership,
+            planning, support, operation, evaluation and improvement. You can't leave any of them out if you want a certificate.
+          </p>
+          <p>
+            <strong>Annex A</strong> is a reference list of 93 controls in four themes: 37 organizational, 8 people,
+            14 physical and 34 technological. You choose controls based on your risks and explain the ones you leave out.
+          </p>
+          <p>
+            The 2022 edition was amended in 2024. You now have to decide whether climate change is a relevant issue for your
+            management system, and remember that interested parties can have climate-related requirements.
+          </p>
+
+          <h2>A sensible order</h2>
+          <ol>
+            <li>Agree with leadership why you are doing this, and what the scope is.</li>
+            <li>Decide how you assess risk, then do the first assessment.</li>
+            <li>Choose controls and write the Statement of Applicability.</li>
+            <li>Put the controls to work, and collect evidence as you go.</li>
+            <li>Run an internal audit and a management review.</li>
+            <li>Fix what you found, then bring in the certification body.</li>
+          </ol>
+        </ProseContent>
+
+        <section class="mt-12" aria-labelledby="guide-parts-heading">
+          <h2 id="guide-parts-heading" class="text-2xl font-bold tracking-tight mb-4">Read more</h2>
+          <ol class="space-y-4" role="list">
+            {guides.map((guide) => (
+              <li class="rounded-xl border border-border/60 p-4">
+                <a href={`/guides/${guide.id}`} class="font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4">{guide.data.title}</a>
+                <p class="mt-2 text-muted-foreground">{guide.data.summary}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-8 text-muted-foreground">
+            There are more control explanations and a quiz at{' '}
+            <a href="https://compliance.arvid.tech" target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4">Compliance Simplified</a>.
+            For the exact requirements, read <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4">the standard itself</a>.
+          </p>
+        </section>
+      </div>
+    </ContentContainer>
+  </div>
+</BaseLayout>

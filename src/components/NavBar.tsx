@@ -7,6 +7,8 @@ import {
   FolderKanban,
   Menu,
   Search,
+  ShieldCheck,
+  Telescope,
   User,
   X,
 } from "lucide-react";
@@ -35,6 +37,8 @@ const MOBILE_NAV_ICONS: Record<
 > = {
   Blog: BookOpen,
   Projects: FolderKanban,
+  Security: ShieldCheck,
+  Research: Telescope,
   Experiences: Briefcase,
   About: User,
   Search: Search,

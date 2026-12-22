@@ -20,7 +20,13 @@ export default defineConfig({
       },
     },
   },
-  integrations: [mdx(), react(), sitemap(), pagefind()],
+  integrations: [
+    mdx(),
+    react(),
+    // Individual tag pages are thin listings, so only the tag index is submitted.
+    sitemap({ filter: (page) => !/\/tags\/[^/]+/.test(page) }),
+    pagefind(),
+  ],
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
@@ -44,11 +50,9 @@ export default defineConfig({
     "/author/arvid": "/about",
     "/about-this-site": "/about",
     "/my-works-are-featured-on": "/projects",
-    "/now": "/about",
-    "/e-blekinge-institute-of-technology":
-      "/education/blekinge-institute-computer-security",
-    "/e-malmo-university-bachelor":
-      "/education/computer-science-malmo-university",
+    "/guides": "/guides/iso-27001",
+    "/e-blekinge-institute-of-technology": "/about",
+    "/e-malmo-university-bachelor": "/about",
     "/e-merely-emissions": "/experiences/cofounder-merely-emissions",
     "/e-freelance-2020": "/experiences",
     "/e-strato-uf": "/experiences/cofounder-strato-uf",
@@ -57,7 +61,7 @@ export default defineConfig({
       "/experiences/junior-software-developer-vertiseit",
     "/voyado": "/experiences/software-developer-intern-voyado",
     "/vertiseit-ab-publ": "/experiences",
-    "/malmo-universitet-2": "/education/computer-science-malmo-university",
+    "/malmo-universitet-2": "/about",
     "/e-vertiseit-2023": "/experiences/head-of-information-security-vertiseit",
     "/doorlook": "/projects/doorlook",
     "/merelyemissions": "/experiences/cofounder-merely-emissions",
