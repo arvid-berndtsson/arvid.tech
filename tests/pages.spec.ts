@@ -9,6 +9,7 @@ const pages = [
     path: "/guides/iso-27001/risk-assessment",
     heading: "How to run an ISO 27001 risk assessment",
   },
+  { path: "/guides/trust-center", heading: "Why a Trust Center matters" },
   { path: "/now", heading: "Now" },
   { path: "/projects", heading: "Projects" },
 ];

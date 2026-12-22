@@ -7,6 +7,10 @@ export const OG_PAGES: Record<string, { title: string; label: string }> = {
   },
   experiences: { title: "Professional experience", label: "Experience" },
   guides: { title: "ISO 27001 in practice", label: "Guide" },
+  "guides/trust-center": {
+    title: "Why a Trust Center matters",
+    label: "Guide",
+  },
   home: {
     title: "Information Security Lead & Full-Stack Developer",
     label: "arvid.tech",

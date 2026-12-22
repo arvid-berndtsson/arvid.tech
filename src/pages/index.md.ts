@@ -16,6 +16,7 @@ ${siteConfig.description}
 - [Security](/security)
 - [Security research](/security-research)
 - [ISO 27001 guide](/guides/iso-27001)
+- [Trust Center guide](/guides/trust-center)
 - [Now](/now)
 - [Experiences](/experiences)
 - [Search](/search)

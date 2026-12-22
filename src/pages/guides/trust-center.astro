@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentContainer from '../../components/ContentContainer.astro';
+import ProseContent from '../../components/ProseContent.astro';
+
+const description =
+  'Why a Trust Center matters, what to publish, what to keep behind an access request, and how to keep it accurate over time.';
+const updatedDate = new Date('2026-12-22');
+---
+
+<BaseLayout
+  title="Why a Trust Center Matters - Arvid Berndtsson"
+  description={description}
+  image="/og/guides/trust-center.png"
+  type="article"
+  publishedTime={updatedDate}
+>
+  <div class="bg-background pt-8 pb-16">
+    <ContentContainer innerTag="article">
+      <header class="mb-10 max-w-3xl">
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground mb-5">Why a Trust Center matters</h1>
+        <p class="text-lg text-muted-foreground mb-5">{description}</p>
+        <p class="text-sm text-muted-foreground">
+          Updated <time datetime={updatedDate.toISOString()}>{updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>
+        </p>
+      </header>
+
+      <div class="max-w-3xl">
+        <ProseContent>
+          <p>
+            A Trust Center is a page where customers can see how you protect their information, and get the documents that
+            back it up. It collects answers that otherwise live in email threads, old questionnaires and the heads of a few colleagues.
+          </p>
+
+          <h2>Why it matters</h2>
+          <p>
+            <strong>Customers have to check their suppliers.</strong> For many of them it is a legal requirement.{' '}
+            <a href="https://www.springlex.eu/en/packages/nis2/nis2-directive/article-21/" target="_blank" rel="noopener noreferrer">Article 21 of NIS2</a>{' '}
+            asks the organizations it covers to consider the cybersecurity practices of their direct suppliers. The European Data
+            Protection Board says that controllers should have{' '}
+            <a href="https://www.hsfkramer.com/notes/data/2024-posts/EDPB-Opinion--How-far-down-the-supply-chain-do-controller-duties-extend--" target="_blank" rel="noopener noreferrer">information on all their processors and sub-processors</a>{' '}
+            readily available. A Trust Center gives them a place to start.
+          </p>
+          <p>
+            <strong>Buyers can start without you.</strong> Someone comparing suppliers can check the basics before the first
+            meeting. If they can't find anything, they have to ask, wait, or guess.
+          </p>
+          <p>
+            <strong>Everyone gets the same answer.</strong> When sales, support and security answer from memory, the answers
+            drift apart. One maintained source makes it easier to be consistent, and to see what you have promised.
+          </p>
+          <p>
+            <strong>It shows you your own gaps.</strong> If you can't write a short, true answer about backups or access
+            reviews, the problem is probably not the page.
+          </p>
+
+          <h2>What to publish and what to protect</h2>
+          <p>
+            Sort the material by what a stranger could do with it. This split is a reasonable starting point:
+          </p>
+          <table>
+            <thead>
+              <tr><th>Open to everyone</th><th>On request</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Certificates, with scope and expiry date</td><td>SOC 2 report</td></tr>
+              <tr><td>Short descriptions of your main controls</td><td>Full policies, where customers need them</td></tr>
+              <tr><td>Sub-processors, their purpose and location</td><td>Penetration test summary</td></tr>
+              <tr><td>Privacy information and data processing terms</td><td>Completed security questionnaire</td></tr>
+              <tr><td>Status page and security contact</td><td>Architecture and data flow overview</td></tr>
+            </tbody>
+          </table>
+          <p>
+            A SOC 2 report is a <a href="https://linfordco.com/blog/soc-2-vs-soc-3/" target="_blank" rel="noopener noreferrer">restricted use report</a>,
+            so it shouldn't be an open download. A SOC 3 report is the version made for general use. For other sensitive documents,
+            consider an NDA, a named recipient and access that expires.
+          </p>
+          <p>
+            Leave out details that mainly help an attacker, such as unresolved vulnerabilities and detailed network diagrams.
+          </p>
+
+          <h2>Write answers people can use</h2>
+          <p>Compare these two answers to "Is our data encrypted?":</p>
+          <ul>
+            <li><strong>Weak:</strong> "We take security seriously and use industry-leading encryption."</li>
+            <li><strong>Better:</strong> "Customer data is encrypted in transit with TLS 1.2 or later, and at rest with AES-256. This covers the production database and its backups."</li>
+          </ul>
+          <p>
+            The second one can be checked, and it says what it covers. Only write it if it is true for your systems.
+            If something is planned, say that it is planned.
+          </p>
+
+          <h2>A sensible order</h2>
+          <ol>
+            <li>Collect the questions customers have asked in the last year, and find the ones that keep coming back.</li>
+            <li>Write short answers and have the people who run the systems confirm them.</li>
+            <li>Decide what is open, what needs a request, and who approves access.</li>
+            <li>Publish a small first version, and link to it from your website and sales material.</li>
+            <li>Give every document an owner and a review date.</li>
+          </ol>
+          <p>
+            You don't need a certificate or a special tool to begin. A plain web page with accurate answers and a contact
+            address is useful. A platform starts to help when you handle many access requests or want to connect the page to your evidence.
+          </p>
+
+          <h2>What it won't do</h2>
+          <p>
+            A Trust Center doesn't replace the customer's own assessment. They still have to decide whether your controls fit
+            their risks, and some will send their own questionnaire anyway. It should make that work shorter and leave more time
+            for the questions that are specific to them.
+          </p>
+          <p>
+            It is also your own description of yourself. A certificate or an independent report carries more weight than a row
+            of green check marks, so link to the evidence where you can.
+          </p>
+
+          <h2>Common mistakes</h2>
+          <ul>
+            <li><strong>Letting it go stale.</strong> An expired certificate or an old sub-processor list raises more questions than it answers.</li>
+            <li><strong>Being vague about scope.</strong> If a certificate covers one company or product in a group, say which one.</li>
+            <li><strong>Hiding everything behind a form.</strong> If visitors have to talk to sales to see the basics, the page isn't saving anyone time.</li>
+            <li><strong>Promising more than you do.</strong> Customers may rely on what you publish, so treat changes with the same care as a contract answer.</li>
+          </ul>
+
+          <h2>Keep it alive</h2>
+          <p>
+            Review the page on a schedule, and when something changes: a new sub-processor, a renewed certificate, a new product
+            or a serious incident. Look at which questions still arrive by email too. They tell you what to add next.
+          </p>
+        </ProseContent>
+
+        <nav class="mt-14 border-t border-border/60 pt-8" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="text-2xl font-bold tracking-tight mb-4">Read more</h2>
+          <ul class="space-y-2">
+            {[
+              { href: '/guides/iso-27001', label: 'ISO 27001 in practice' },
+              { href: '/security', label: 'How I work with security' },
+              { href: 'https://trust.vertiseit.com', label: 'The Vertiseit Trust Center, which I built' },
+            ].map(({ href, label }) => (
+              <li><a href={href} class="font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4">{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </ContentContainer>
+  </div>
+</BaseLayout>

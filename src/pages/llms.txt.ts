@@ -41,6 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Projects](${toAbsolute(site, "/projects")}): Project portfolio`,
     `- [Security](${toAbsolute(site, "/security")}): How Arvid works with ISO 27001, SOC 2, TISAX, AI governance, and secure development`,
     `- [ISO 27001 Guide](${toAbsolute(site, "/guides/iso-27001")}): Practical guide to ISO/IEC 27001:2022`,
+    `- [Trust Center Guide](${toAbsolute(site, "/guides/trust-center")}): Why a Trust Center matters and what to publish in one`,
     `- [Now](${toAbsolute(site, "/now")}): Current role, latest writing, and active projects`,
     `- [Security Research](${toAbsolute(site, "/security-research")}): Security-focused writing index`,
     "",
