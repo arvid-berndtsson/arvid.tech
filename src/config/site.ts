@@ -53,11 +53,17 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { name: "Blog", href: "/blog" },
     { name: "Projects", href: "/projects" },
+    { name: "Security", href: "/security" },
+    { name: "Research", href: "/security-research" },
     { name: "Experiences", href: "/experiences" },
     { name: "About", href: "/about" },
   ],
   footerNavigation: [
     { name: "About", href: "/about" },
+    { name: "Now", href: "/now" },
+    { name: "Security", href: "/security" },
+    { name: "Security research", href: "/security-research" },
+    { name: "ISO 27001 guide", href: "/guides/iso-27001" },
     { name: "Recommendations", href: "/recommendations" },
     { name: "Projects", href: "/projects" },
     { name: "Experience", href: "/experiences" },

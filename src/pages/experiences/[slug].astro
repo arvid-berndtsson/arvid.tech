@@ -25,6 +25,7 @@ const { Content } = await render(experience);
 <BaseLayout
   title={`${experience.data.role} at ${experience.data.company} - Arvid Berndtsson`}
   description={experience.data.summary || ''}
+  image={`/og/experiences/${experience.id}.png`}
 >
   <div class="bg-background pt-8 pb-16">
     <ContentContainer innerTag="article">

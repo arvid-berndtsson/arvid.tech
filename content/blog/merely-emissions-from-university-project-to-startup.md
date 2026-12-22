@@ -1,7 +1,7 @@
 ---
 title: "Merely Emissions - From University Project to Startup"
 date: 2023-08-08
-tags: ["programming", "startup", "university"]
+tags: ["software-development", "startup", "education"]
 summary: "Discover Arvid Berndtsson's journey from a university project to a startup. Learn about Merely Emissions, a sustainability tool, and the challenges faced along the way."
 coverImage: "https://images.unsplash.com/photo-1519452575417-564c1401ecc0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDN8fHVuaXZlcnNpdHl8ZW58MHx8fHwxNzIyMDAzNzAwfDA&ixlib=rb-4.0.3&q=80&w=1140"
 coverImageCreditName: "Nate Dumlao"

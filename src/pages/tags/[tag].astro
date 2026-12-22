@@ -50,6 +50,7 @@ const totalCount = taggedPosts.length + taggedProjects.length + taggedExperience
 <BaseLayout 
   title={`${tag} - Tags - Arvid Berndtsson`}
   description={`Content tagged with ${tag}`}
+  noindex={totalCount === 1}
 >
   <div class="bg-background pt-8 pb-16">
     <ContentContainer>

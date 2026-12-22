@@ -3,36 +3,42 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContentContainer from '../../components/ContentContainer.astro';
 import { getCollection } from 'astro:content';
 import { ContentCard } from '../../components/ContentCard';
-import { categoryLabels, getFeaturedProjects, PROJECT_CATEGORIES, sortProjectsByUpdatedDate, statusLabel } from '../../lib/projects';
+import { categoryLabels, PROJECT_CATEGORIES, sortProjectsByUpdatedDate, statusLabel, type ProjectEntry } from '../../lib/projects';
 
-const allProjects = sortProjectsByUpdatedDate(await getCollection('projects'));
-const featuredProjects = getFeaturedProjects(allProjects);
-const archivedProjects = allProjects.filter((project) => project.data.status === 'archived');
-const activeProjects = allProjects.filter((project) => project.data.status !== 'archived');
-const statusOrder: Array<'active' | 'maintained' | 'archived'> = ['active', 'maintained', 'archived'];
+// Featured projects first, archived ones last, newest first within each group.
+const rank = (project: ProjectEntry) =>
+  project.data.status === 'archived' ? 2 : project.data.featured ? 0 : 1;
+const allProjects = sortProjectsByUpdatedDate(await getCollection('projects'))
+  .sort((a, b) => rank(a) - rank(b));
 
-const languageCounts = allProjects.reduce<Record<string, number>>((acc, project) => {
-  acc[project.data.language] = (acc[project.data.language] ?? 0) + 1;
-  return acc;
-}, {});
+const countBy = (value: (project: ProjectEntry) => string) => {
+  const counts = new Map<string, number>();
+  for (const project of allProjects) {
+    counts.set(value(project), (counts.get(value(project)) ?? 0) + 1);
+  }
+  return counts;
+};
+const languageCounts = countBy((project) => project.data.language);
 
-const statusCounts = allProjects.reduce<Record<string, number>>((acc, project) => {
-  acc[project.data.status] = (acc[project.data.status] ?? 0) + 1;
-  return acc;
-}, {});
-
-const projectsByStatus = statusOrder.map((status) => ({
-  status,
-  label: statusLabel(status),
-  projects: allProjects.filter((project) => project.data.status === status),
-}));
-
-const languages = Object.keys(languageCounts).sort((a, b) => languageCounts[b] - languageCounts[a]);
-const projectsByLanguage = languages.map((language) => ({
-  language,
-  anchor: `language-${language.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-  projects: allProjects.filter((project) => project.data.language === language),
-}));
+const filters = [
+  {
+    name: 'category',
+    label: 'Category',
+    options: PROJECT_CATEGORIES.map((value) => ({ value, label: categoryLabels[value] })),
+  },
+  {
+    name: 'status',
+    label: 'Status',
+    options: (['active', 'maintained', 'archived'] as const).map((value) => ({ value, label: statusLabel(value) })),
+  },
+  {
+    name: 'language',
+    label: 'Language',
+    options: [...languageCounts.keys()]
+      .sort((a, b) => languageCounts.get(b)! - languageCounts.get(a)!)
+      .map((value) => ({ value, label: value })),
+  },
+];
 
 const itemListData = {
   '@context': 'https://schema.org',
@@ -49,7 +55,7 @@ const itemListData = {
 
 <BaseLayout
   title="Projects: Security, Compliance, and Products - Arvid Berndtsson"
-  description="Master index of projects at arvid.tech with category, status, and language grouping. Explore offensive security tools, compliance projects, and production apps."
+  description="Security tools, compliance projects, and production apps by Arvid Berndtsson. Filter by category, status, and language."
   structuredData={itemListData}
 >
   <div class="bg-background pt-8 pb-16">
@@ -59,196 +65,83 @@ const itemListData = {
           Projects
         </h1>
         <p class="animate-fade-in-up stagger-2 text-lg text-muted-foreground max-w-2xl">
-          Security tooling, compliance workflows, and shipped products/apps. Use the category pages for focused browsing or scan everything from this master index.
+          Security tooling, compliance workflows, and shipped products and apps.
         </p>
       </header>
 
-      <section class="mb-12 rounded-2xl border border-border/60 bg-card p-6">
-        <h2 class="text-2xl font-semibold tracking-tight mb-4">Browse by category, status, and language</h2>
-        <div class="grid gap-4 md:grid-cols-3">
-          <article>
-            <h3 class="text-sm uppercase tracking-[0.14em] text-muted-foreground font-semibold mb-2">Category</h3>
-            <ul class="space-y-1.5">
-              {PROJECT_CATEGORIES.map((category) => (
-                <li>
-                  <a class="text-foreground hover:text-orange-500 dark:hover:text-orange-400" href={`/projects/${category}`}>
-                    {categoryLabels[category]} ({allProjects.filter((project) => project.data.category === category).length})
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </article>
-          <article>
-            <h3 class="text-sm uppercase tracking-[0.14em] text-muted-foreground font-semibold mb-2">Status</h3>
-            <ul class="space-y-1.5">
-              {Object.entries(statusCounts).map(([status, count]) => (
-                <li>
-                  <a class="text-foreground hover:text-orange-500 dark:hover:text-orange-400" href={`#status-${status}`}>
-                    {statusLabel(status as 'active' | 'maintained' | 'archived')} ({count})
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </article>
-          <article>
-            <h3 class="text-sm uppercase tracking-[0.14em] text-muted-foreground font-semibold mb-2">Language</h3>
-            <ul class="space-y-1.5">
-              {Object.entries(languageCounts)
-                .sort((a, b) => b[1] - a[1])
-                .map(([language, count]) => (
-                  <li>
-                    <a class="text-foreground hover:text-orange-500 dark:hover:text-orange-400" href={`#language-${language.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
-                      {language} ({count})
-                    </a>
-                  </li>
-                ))}
-            </ul>
-          </article>
-        </div>
-      </section>
+      <form id="project-filters" class="mb-8 flex flex-wrap items-end gap-4" aria-label="Filter projects" hidden>
+        {filters.map((filter) => (
+          <label class="text-sm font-medium text-foreground">
+            {filter.label}
+            <select
+              name={filter.name}
+              class="mt-1.5 block rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <option value="">All</option>
+              {filter.options.map((option) => <option value={option.value}>{option.label}</option>)}
+            </select>
+          </label>
+        ))}
+        <p id="project-count" class="py-2 text-sm text-muted-foreground" role="status">{allProjects.length} projects</p>
+      </form>
 
-      <section class="mb-12">
-        <div class="mb-4">
-          <h2 class="text-2xl font-semibold tracking-tight">Featured projects</h2>
-        </div>
-        <div class="animate-fade-in-up stagger-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredProjects.map((project) => (
-            <article>
-              <ContentCard
-                variant="project"
-                slug={project.id}
-                title={project.data.title}
-                summary={project.data.summary}
-                tags={project.data.tags}
-                date={project.data.updatedDate.toISOString()}
-                repoUrl={project.data.repoUrl ?? undefined}
-                demoUrl={project.data.demoUrl ?? undefined}
-                coverImage={project.data.coverImage ?? undefined}
-                coverImageAlt={project.data.coverImageAlt ?? undefined}
-                showExtraTags={true}
-                summaryLines={3}
-                titleLevel="h2"
-              />
-            </article>
-          ))}
-        </div>
-      </section>
+      <ul id="project-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+        {allProjects.map((project) => (
+          <li
+            data-category={project.data.category}
+            data-status={project.data.status}
+            data-language={project.data.language}
+          >
+            <ContentCard
+              variant="project"
+              slug={project.id}
+              title={project.data.status === 'archived' ? `${project.data.title} (Archived)` : project.data.title}
+              summary={project.data.summary}
+              tags={project.data.tags}
+              date={project.data.updatedDate.toISOString()}
+              repoUrl={project.data.repoUrl ?? undefined}
+              demoUrl={project.data.demoUrl ?? undefined}
+              coverImage={project.data.coverImage ?? undefined}
+              coverImageAlt={project.data.coverImageAlt ?? undefined}
+              showExtraTags={true}
+              summaryLines={3}
+              titleLevel="h2"
+            />
+          </li>
+        ))}
+      </ul>
 
-      <section class="mb-12">
-        <h2 class="text-2xl font-semibold tracking-tight mb-4">All active and maintained projects</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {activeProjects.map((project) => (
-            <article>
-              <ContentCard
-                variant="project"
-                slug={project.id}
-                title={project.data.title}
-                summary={project.data.summary}
-                tags={[categoryLabels[project.data.category], statusLabel(project.data.status), project.data.language, ...project.data.tags]}
-                date={project.data.updatedDate.toISOString()}
-                repoUrl={project.data.repoUrl ?? undefined}
-                demoUrl={project.data.demoUrl ?? undefined}
-                coverImage={project.data.coverImage ?? undefined}
-                coverImageAlt={project.data.coverImageAlt ?? undefined}
-                showExtraTags={true}
-                summaryLines={3}
-                titleLevel="h2"
-              />
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section class="mb-12">
-        <h2 class="text-2xl font-semibold tracking-tight mb-4">Browse by status</h2>
-        <div class="space-y-10">
-          {projectsByStatus.map((group) => (
-            <article id={`status-${group.status}`} class="scroll-mt-24">
-              <h3 class="text-xl font-semibold tracking-tight mb-3">{group.label}</h3>
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {group.projects.map((project) => (
-                  <ContentCard
-                    variant="project"
-                    slug={project.id}
-                    title={project.data.title}
-                    summary={project.data.summary}
-                    tags={[categoryLabels[project.data.category], project.data.language, ...project.data.tags]}
-                    date={project.data.updatedDate.toISOString()}
-                    repoUrl={project.data.repoUrl ?? undefined}
-                    demoUrl={project.data.demoUrl ?? undefined}
-                    coverImage={project.data.coverImage ?? undefined}
-                    coverImageAlt={project.data.coverImageAlt ?? undefined}
-                    showExtraTags={true}
-                    summaryLines={3}
-                    titleLevel="h2"
-                  />
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section class="mb-12">
-        <h2 class="text-2xl font-semibold tracking-tight mb-4">Browse by language</h2>
-        <div class="space-y-10">
-          {projectsByLanguage.map((group) => (
-            <article id={group.anchor} class="scroll-mt-24">
-              <h3 class="text-xl font-semibold tracking-tight mb-3">{group.language}</h3>
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {group.projects.map((project) => (
-                  <ContentCard
-                    variant="project"
-                    slug={project.id}
-                    title={project.data.title}
-                    summary={project.data.summary}
-                    tags={[categoryLabels[project.data.category], statusLabel(project.data.status), ...project.data.tags]}
-                    date={project.data.updatedDate.toISOString()}
-                    repoUrl={project.data.repoUrl ?? undefined}
-                    demoUrl={project.data.demoUrl ?? undefined}
-                    coverImage={project.data.coverImage ?? undefined}
-                    coverImageAlt={project.data.coverImageAlt ?? undefined}
-                    showExtraTags={true}
-                    summaryLines={3}
-                    titleLevel="h2"
-                  />
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 class="text-2xl font-semibold tracking-tight mb-3">Archived projects</h2>
-        <p class="text-muted-foreground mb-4">
-          These are still available for reference and historical context, and are clearly labeled as archived.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {archivedProjects.map((project) => (
-            <article>
-              <ContentCard
-                variant="project"
-                slug={project.id}
-                title={`${project.data.title} (Archived)`}
-                summary={project.data.summary}
-                tags={[categoryLabels[project.data.category], statusLabel(project.data.status), project.data.language, ...project.data.tags]}
-                date={project.data.updatedDate.toISOString()}
-                repoUrl={project.data.repoUrl ?? undefined}
-                demoUrl={project.data.demoUrl ?? undefined}
-                coverImage={project.data.coverImage ?? undefined}
-                coverImageAlt={project.data.coverImageAlt ?? undefined}
-                showExtraTags={true}
-                summaryLines={3}
-                titleLevel="h2"
-              />
-            </article>
-          ))}
-        </div>
-        <p class="mt-6 text-sm text-muted-foreground">
-          Looking for analysis and writeups? Browse <a href="/security-research" class="font-semibold text-orange-500 dark:text-orange-400 hover:underline">security research</a>.
-        </p>
-      </section>
+      <p class="mt-10 text-sm text-muted-foreground">
+        Browse by category:{' '}
+        {PROJECT_CATEGORIES.map((category, index) => (
+          <Fragment>{index > 0 && ', '}<a href={`/projects/${category}`} class="font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4">{categoryLabels[category]}</a></Fragment>
+        ))}. Looking for analysis and writeups? See <a href="/security-research" class="font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4">security research</a>.
+      </p>
     </ContentContainer>
   </div>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#project-filters');
+  const count = document.querySelector('#project-count');
+  const items = document.querySelectorAll<HTMLElement>('#project-list > li');
+
+  if (form && count) {
+    // Filtering needs JavaScript, so the form stays hidden without it.
+    form.hidden = false;
+
+    const applyFilters = () => {
+      const active = [...new FormData(form)].filter(([, value]) => value !== '');
+      let visible = 0;
+      for (const item of items) {
+        item.hidden = !active.every(([name, value]) => item.dataset[name] === value);
+        if (!item.hidden) visible += 1;
+      }
+      count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
+    };
+
+    form.addEventListener('change', applyFilters);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    applyFilters();
+  }
+</script>

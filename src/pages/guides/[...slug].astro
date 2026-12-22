@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentContainer from '../../components/ContentContainer.astro';
+import ProseContent from '../../components/ProseContent.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide, others: guides.filter((other) => other.id !== guide.id) },
+  }));
+}
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  others: CollectionEntry<'guides'>[];
+}
+
+const { guide, others } = Astro.props;
+const { Content } = await render(guide);
+const linkClass = 'font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4';
+---
+
+<BaseLayout
+  title={`${guide.data.title} - Arvid Berndtsson`}
+  description={guide.data.summary}
+  image={`/og/guides/${guide.id}.png`}
+  type="article"
+  publishedTime={guide.data.updatedDate}
+>
+  <div class="bg-background pt-8 pb-16">
+    <ContentContainer innerTag="article">
+      <header class="mb-10 max-w-3xl">
+        <a href="/guides/iso-27001" class="inline-block text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-6">
+          ISO 27001 guide
+        </a>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground mb-5">{guide.data.title}</h1>
+        <p class="text-sm text-muted-foreground">
+          Updated <time datetime={guide.data.updatedDate.toISOString()}>{guide.data.updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+        </p>
+      </header>
+
+      <div class="max-w-3xl">
+        <ProseContent>
+          <Content />
+        </ProseContent>
+
+        <nav class="mt-14 border-t border-border/60 pt-8" aria-labelledby="more-guides-heading">
+          <h2 id="more-guides-heading" class="text-2xl font-bold tracking-tight mb-4">More in this guide</h2>
+          <ul class="space-y-2">
+            <li><a href="/guides/iso-27001" class={linkClass}>Overview</a></li>
+            {others.map((other) => (
+              <li><a href={`/guides/${other.id}`} class={linkClass}>{other.data.title}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </ContentContainer>
+  </div>
+</BaseLayout>

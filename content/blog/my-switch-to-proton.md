@@ -2,6 +2,7 @@
 title: "My Switch to Proton"
 date: 2025-05-29
 summary: "Almost done with my big move from Google to Proton. For me, it's about one thing: getting a grip on my own data, especially with AI models hoovering it all up. I'm fine with some extra tinkering if it means real privacy."
+tags: ["privacy"]
 ---
 
 I'm in the final stages of a pretty big shift in my digital life: moving almost entirely away from Google services. Proton is now my go-to for core needs like email, and I've been systematically swapping out other Google products. It's been a journey.

@@ -1,7 +1,7 @@
 ---
 title: "Green Code for Beginners"
 date: 2024-08-15
-tags: ["sustainability", "programming", "python", "green-code"]
+tags: ["sustainability", "software-development", "python"]
 summary: "Discover how to write green code with practical Python techniques that reduce your software's environmental impact."
 ---
 

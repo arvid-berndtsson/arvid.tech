@@ -5,6 +5,7 @@ import ProseContent from '../../components/ProseContent.astro';
 import { GitHubCard } from '../../components/GitHubCard';
 import { getCollection, getEntries, render, type CollectionEntry } from 'astro:content';
 import { categoryLabels, getProjectsByCategory, PROJECT_CATEGORIES, sortProjectsByPublishedDate, statusLabel, type ProjectCategory } from '../../lib/projects';
+import { getSecurityPosts } from '../../lib/security-posts';
 
 export const prerender = true;
 
@@ -77,9 +78,7 @@ export async function getStaticPaths() {
 
   const categoryPaths = PROJECT_CATEGORIES.map((category) => {
     const categoryProjects = getProjectsByCategory(projects, category);
-    const relatedResearch = posts
-      .filter((post) => (post.data.tags ?? []).some((tag) => ['security', 'compliance', 'governance', 'red-team', 'pentest'].includes(tag)))
-      .slice(0, 8);
+    const relatedResearch = getSecurityPosts(posts).slice(0, 8);
 
     return {
       params: { slug: category },
@@ -223,6 +222,7 @@ const ProjectContent = renderedProject?.Content;
   <BaseLayout
     title={`${props.project.data.title} Project - Arvid Berndtsson`}
     description={props.project.data.summary}
+    image={`/og/projects/${props.project.id}.png`}
     structuredData={softwareSourceCodeData}
   >
     <div class="bg-background pt-8 pb-16">

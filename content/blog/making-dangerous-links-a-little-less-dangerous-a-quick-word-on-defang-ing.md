@@ -1,7 +1,7 @@
 ---
 title: "Making Dangerous Links a Little Less Dangerous: A Quick Word on Defang-ing"
 date: 2025-06-12
-tags: ["cybersecurity", "information-security", "infosec"]
+tags: ["security", "threat-intelligence"]
 summary: "Ever received an email, a chat message, or stumbled upon a link online that just made your internal alarm bells go off? You know, that link that looks a bit... off. Maybe there's a typo in the domain name, or it seems to lead to a place ..."
 ---
 

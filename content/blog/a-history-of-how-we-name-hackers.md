@@ -1,7 +1,7 @@
 ---
 title: "A History of How We Name Hackers"
 date: 2025-06-18
-tags: ["information-security", "infosec", "cybersecurity"]
+tags: ["security", "threat-intelligence"]
 summary: "Why is one hacker group called both FANCY BEAR & APT28? Different security companies use different names, which creates confusion. Here's a quick history of how we got into this mess and how the industry is finally starting to fix it."
 ---
 
