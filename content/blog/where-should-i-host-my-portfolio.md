@@ -1,7 +1,7 @@
 ---
 title: "Where should I host my portfolio?"
 date: 2024-10-06
-tags: ["software-engineering", "hosting"]
+tags: ["software-development", "cloud"]
 summary: "In this blog post, I compare Azure, AWS, and Railway, highlighting why Railway is the best choice for developers, especially students building portfolio websites. Inspired by discussions with my classmates about job readiness. Ready to d..."
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Digital Sovereignty Is About Having Options"
 date: 2026-06-27
-tags: ["digital-sovereignty", "cybersecurity", "cloud", "ai", "public-sector", "europe", "procurement"]
+tags: ["digital-sovereignty", "security", "cloud", "ai", "public-sector", "procurement", "privacy"]
 summary: "Bli Säkerpodden’s episode on Sweden’s digital sovereignty with Daniel Melin connects directly to a discussion I keep returning to: Europe cannot keep treating critical dependency on US digital services as a harmless default."
 ---
 

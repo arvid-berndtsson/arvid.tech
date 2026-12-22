@@ -1,7 +1,7 @@
 ---
 title: "When PyPI Becomes the Attack Vector: 39,000+ Downloads of Malicious Python Packages"
 date: 2025-04-05
-tags: ["python", "cybersecurity"]
+tags: ["python", "security", "supply-chain"]
 summary: "Three Python packages made it onto PyPI, stole data, validated stolen credit cards, and were downloaded over 39,000 times. Here’s how they worked and what we can learn from it."
 ---
 

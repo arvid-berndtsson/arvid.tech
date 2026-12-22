@@ -1,7 +1,7 @@
 ---
 title: "Why I Made My Website Repository Public"
 date: 2026-05-17
-tags: ["website", "github", "seo", "ai-search", "documentation", "open-source"]
+tags: ["web-development", "github", "seo", "documentation", "open-source"]
 summary: "I moved my website from a private GitHub repository to a public one so the code, content, and documentation around my projects are easier to find, inspect, and improve."
 coverImage: "https://files.arvid.tech/blog/website-on-github.webp"
 coverImageAlt: "Diagram showing a website and GitHub repository feeding into SEO and AI search indexing."

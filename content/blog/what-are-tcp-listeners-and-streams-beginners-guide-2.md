@@ -1,7 +1,7 @@
 ---
 title: "What are TCP Listeners and Streams? (Beginner's Guide)"
 date: 2024-11-03
-tags: ["python", "programming", "web-development", "tutorial"]
+tags: ["python", "software-development", "web-development"]
 summary: "Discover how popular chat apps like WhatsApp and Discord communicate behind the scenes using TCP. This beginner-friendly guide explains TCP Listeners and Streams using simple analogies and practical Python examples you can try yourself."
 ---
 

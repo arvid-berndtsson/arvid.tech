@@ -1,7 +1,7 @@
 ---
 title: "A Practical Guide to Preventing Subdomain Hijacking"
 date: 2025-07-15
-tags: ["cli", "cybersecurity", "infosec", "open-source"]
+tags: ["cli", "security", "open-source"]
 summary: "Forgetting to delete an old DNS record can leave you vulnerable to subdomain hijacking. Attackers can claim your unused addresses to host malicious content under your brand's name. Learn how to find and fix these dangling pointers with o..."
 ---
 

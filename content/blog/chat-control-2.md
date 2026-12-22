@@ -1,7 +1,7 @@
 ---
 title: "Chat Control 2.0: A Dangerous Path Toward Mass Surveillance"
 date: 2025-09-15
-tags: ["cybersecurity", "infosec"]
+tags: ["security", "privacy"]
 summary: "The European Union stands at a critical crossroads in digital privacy and civil liberties. The proposed Chat Control 2.0 regulation, formally known as the Child Sexual Abuse Regulation (CSAR), is one of the most sweeping surveillance proposals ever considered by a democracy. Framed as a child protection measure, it would actually establish an unprecedented mass surveillance infrastructure that undermines the fundamental right to private communication."
 coverImage: "https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?q=80&w=2946&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
 coverImageCreditName: "Tobias Tullius"

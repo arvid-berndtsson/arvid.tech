@@ -1,7 +1,7 @@
 ---
 title: "The Benefits and Drawbacks of Serverless Architecture"
 date: 2024-12-30
-tags: ["programming", "software-engineering", "hosting"]
+tags: ["software-development", "cloud"]
 summary: "Serverless architecture offers scalability, cost efficiency, and faster development but comes with challenges like cold starts and vendor lock-in. Explore its pros, cons, and why it could dominate the future of app development."
 ---
 

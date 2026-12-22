@@ -1,7 +1,7 @@
 ---
 title: "Goodbye WordPress, Hello Ghost"
 date: 2024-08-03
-tags: ["web-development", "news"]
+tags: ["web-development"]
 summary: "Explore my transition from a custom WordPress site to Ghost for easier blogging. Learn how this migration simplified my content creation process, from frustrating HTML struggles to effortless writing and theme changes."
 ---
 

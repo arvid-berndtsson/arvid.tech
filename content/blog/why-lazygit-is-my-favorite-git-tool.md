@@ -1,7 +1,7 @@
 ---
 title: "Why LazyGit is My Favorite Git Tool (Even Over the CLI)"
 date: 2025-03-18
-tags: ["git", "cli", "coding", "software-development", "open-source", "dev-tools"]
+tags: ["git", "cli", "software-development", "open-source", "tooling"]
 summary: "I’ve used plenty of Git tools—Sourcetree, GitHub Desktop, Gitbutler—but none of them stuck. Then, I found LazyGit. It’s fast, efficient, and keeps the power of Git at my fingertips without the friction of typing everything manually. Here..."
 ---
 
