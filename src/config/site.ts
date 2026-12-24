@@ -64,6 +64,7 @@ export const siteConfig: SiteConfig = {
     { name: "Security", href: "/security" },
     { name: "Security research", href: "/security-research" },
     { name: "ISO 27001 guide", href: "/guides/iso-27001" },
+    { name: "Trust Center guide", href: "/guides/trust-center" },
     { name: "Recommendations", href: "/recommendations" },
     { name: "Projects", href: "/projects" },
     { name: "Experience", href: "/experiences" },

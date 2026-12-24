@@ -5,11 +5,12 @@ import { renderOgImage } from "../../lib/og-image";
 import { OG_PAGES } from "../../lib/og-pages";
 
 export async function getStaticPaths() {
-  const [posts, projects, experiences, guides] = await Promise.all([
+  const [posts, projects, experiences, guides, trustCenter] = await Promise.all([
     getCollection("blog"),
     getCollection("projects"),
     getCollection("experiences"),
     getCollection("guides"),
+    getCollection("trustCenterGuide"),
   ]);
 
   return [
@@ -32,6 +33,10 @@ export async function getStaticPaths() {
     ...guides.map((guide: CollectionEntry<"guides">) => ({
       params: { slug: `guides/${guide.id}` },
       props: { title: guide.data.title, label: "ISO 27001 guide" },
+    })),
+    ...trustCenter.map((chapter: CollectionEntry<"trustCenterGuide">) => ({
+      params: { slug: `guides/trust-center/${chapter.id}` },
+      props: { title: chapter.data.title, label: "Trust Center guide" },
     })),
   ];
 }
