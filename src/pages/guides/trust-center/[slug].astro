@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ContentContainer from '../../../components/ContentContainer.astro';
+import ProseContent from '../../../components/ProseContent.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const chapters = (await getCollection('trustCenterGuide')).sort((a, b) => a.data.order - b.data.order);
+  return chapters.map((chapter, index) => ({
+    params: { slug: chapter.id },
+    props: { chapter, others: chapters.filter((other) => other.id !== chapter.id), next: chapters[index + 1] },
+  }));
+}
+
+interface Props {
+  chapter: CollectionEntry<'trustCenterGuide'>;
+  others: CollectionEntry<'trustCenterGuide'>[];
+  next?: CollectionEntry<'trustCenterGuide'>;
+}
+
+const { chapter, others, next } = Astro.props;
+const { Content } = await render(chapter);
+const linkClass = 'font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4';
+---
+
+<BaseLayout
+  title={`${chapter.data.title} - Arvid Berndtsson`}
+  description={chapter.data.summary}
+  image={`/og/guides/trust-center/${chapter.id}.png`}
+  type="article"
+  publishedTime={chapter.data.updatedDate}
+>
+  <div class="bg-background pt-8 pb-16">
+    <ContentContainer innerTag="article">
+      <header class="mb-10 max-w-3xl">
+        <a href="/guides/trust-center" class="inline-block text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-6">
+          Trust Center guide
+        </a>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground mb-5">{chapter.data.title}</h1>
+        <p class="text-sm text-muted-foreground">
+          Updated <time datetime={chapter.data.updatedDate.toISOString()}>{chapter.data.updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>
+        </p>
+      </header>
+
+      <div class="max-w-3xl">
+        <ProseContent>
+          <Content />
+        </ProseContent>
+
+        {next && (
+          <p class="mt-14 text-lg">
+            Next chapter: <a href={`/guides/trust-center/${next.id}`} class={linkClass}>{next.data.title}</a>
+          </p>
+        )}
+
+        <nav class="mt-14 border-t border-border/60 pt-8" aria-labelledby="more-chapters-heading">
+          <h2 id="more-chapters-heading" class="text-2xl font-bold tracking-tight mb-4">More in this guide</h2>
+          <ul class="space-y-2">
+            <li><a href="/guides/trust-center" class={linkClass}>Overview</a></li>
+            {others.map((other) => (
+              <li><a href={`/guides/trust-center/${other.id}`} class={linkClass}>{other.data.title}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </ContentContainer>
+  </div>
+</BaseLayout>

@@ -1,11 +1,27 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContentContainer from '../../components/ContentContainer.astro';
-import ProseContent from '../../components/ProseContent.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ContentContainer from '../../../components/ContentContainer.astro';
+import ProseContent from '../../../components/ProseContent.astro';
+import { getCollection } from 'astro:content';
+
+const chapters = (await getCollection('trustCenterGuide')).sort((a, b) => a.data.order - b.data.order);
 
 const description =
   'Why a Trust Center matters, what to publish, what to keep behind an access request, and how to keep it accurate over time.';
-const updatedDate = new Date('2026-12-22');
+const updatedDate = new Date('2026-12-24');
+const linkClass = 'font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4';
+
+const itemListData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Trust Center guide',
+  itemListElement: chapters.map((chapter, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `https://arvid.tech/guides/trust-center/${chapter.id}`,
+    name: chapter.data.title,
+  })),
+};
 ---
 
 <BaseLayout
@@ -14,6 +30,7 @@ const updatedDate = new Date('2026-12-22');
   image="/og/guides/trust-center.png"
   type="article"
   publishedTime={updatedDate}
+  structuredData={itemListData}
 >
   <div class="bg-background pt-8 pb-16">
     <ContentContainer innerTag="article">
@@ -76,7 +93,7 @@ const updatedDate = new Date('2026-12-22');
             consider an NDA, a named recipient and access that expires.
           </p>
           <p>
-            Leave out details that mainly help an attacker, such as unresolved vulnerabilities and detailed network diagrams.
+            There are more examples in <a href="/guides/trust-center/what-to-publish">what to put in a Trust Center</a>. Leave out details that mainly help an attacker, such as unresolved vulnerabilities and detailed network diagrams.
           </p>
 
           <h2>Write answers people can use</h2>
@@ -92,11 +109,11 @@ const updatedDate = new Date('2026-12-22');
 
           <h2>A sensible order</h2>
           <ol>
-            <li>Collect the questions customers have asked in the last year, and find the ones that keep coming back.</li>
-            <li>Write short answers and have the people who run the systems confirm them.</li>
-            <li>Decide what is open, what needs a request, and who approves access.</li>
-            <li>Publish a small first version, and link to it from your website and sales material.</li>
-            <li>Give every document an owner and a review date.</li>
+            <li>Collect the questions customers have asked in the last year, and <a href="/guides/trust-center/answers-and-questionnaires">write answers you can reuse</a>.</li>
+            <li>Have the people who run the systems confirm that the answers are true.</li>
+            <li>Decide <a href="/guides/trust-center/what-to-publish">what is open</a>, what needs a request, and <a href="/guides/trust-center/access-requests">who approves access</a>.</li>
+            <li>Add the parts that change most often: <a href="/guides/trust-center/sub-processors">sub-processors</a>, <a href="/guides/trust-center/ai">AI</a> and <a href="/guides/trust-center/incidents-and-vulnerabilities">incident information</a>.</li>
+            <li><a href="/guides/trust-center/launch-and-maintain">Publish a small first version</a>, with an owner and a review date for every part.</li>
           </ol>
           <p>
             You don't need a certificate or a special tool to begin. A plain web page with accurate answers and a contact
@@ -114,6 +131,32 @@ const updatedDate = new Date('2026-12-22');
             of green check marks, so link to the evidence where you can.
           </p>
 
+          <h2>Common questions</h2>
+          <h3>Is it only for large companies?</h3>
+          <p>
+            No. A small supplier often gets the same questionnaires as a large one, with fewer people to answer them. A short
+            page can make a bigger difference there.
+          </p>
+          <h3>Do we need a certificate first?</h3>
+          <p>
+            No. Describe what you do today, and be clear that nobody independent has checked it yet. If you are working towards
+            a certificate, the <a href="/guides/iso-27001">ISO 27001 guide</a> can help.
+          </p>
+          <h3>Doesn't openness help attackers?</h3>
+          <p>
+            It depends on the details. That you require multi-factor authentication is fine to say. A list of systems that
+            don't have it yet isn't.
+          </p>
+          <h3>Is a Trust Center the same as a privacy policy?</h3>
+          <p>
+            No. A privacy policy tells people how you use their personal data. A Trust Center is wider, and is mostly written for
+            customers who assess you as a supplier. Link between them instead of repeating the text.
+          </p>
+          <h3>What if we are the customer?</h3>
+          <p>
+            Then there is a chapter about <a href="/guides/trust-center/reading-a-trust-center">reading someone else's Trust Center</a>.
+          </p>
+
           <h2>Common mistakes</h2>
           <ul>
             <li><strong>Letting it go stale.</strong> An expired certificate or an old sub-processor list raises more questions than it answers.</li>
@@ -129,18 +172,21 @@ const updatedDate = new Date('2026-12-22');
           </p>
         </ProseContent>
 
-        <nav class="mt-14 border-t border-border/60 pt-8" aria-labelledby="related-heading">
-          <h2 id="related-heading" class="text-2xl font-bold tracking-tight mb-4">Read more</h2>
-          <ul class="space-y-2">
-            {[
-              { href: '/guides/iso-27001', label: 'ISO 27001 in practice' },
-              { href: '/security', label: 'How I work with security' },
-              { href: 'https://trust.vertiseit.com', label: 'The Vertiseit Trust Center, which I built' },
-            ].map(({ href, label }) => (
-              <li><a href={href} class="font-semibold text-foreground underline decoration-orange-500 decoration-2 underline-offset-4">{label}</a></li>
+        <section class="mt-12" aria-labelledby="guide-parts-heading">
+          <h2 id="guide-parts-heading" class="text-2xl font-bold tracking-tight mb-4">All chapters</h2>
+          <ol class="space-y-4" role="list">
+            {chapters.map((chapter) => (
+              <li class="rounded-xl border border-border/60 p-4">
+                <a href={`/guides/trust-center/${chapter.id}`} class={linkClass}>{chapter.data.title}</a>
+                <p class="mt-2 text-muted-foreground">{chapter.data.summary}</p>
+              </li>
             ))}
-          </ul>
-        </nav>
+          </ol>
+          <p class="mt-8 text-muted-foreground">
+            For an example, see <a href="https://trust.vertiseit.com" target="_blank" rel="noopener noreferrer" class={linkClass}>the Vertiseit Trust Center</a>,
+            which I built. There is more about my work on the <a href="/security" class={linkClass}>security page</a>.
+          </p>
+        </section>
       </div>
     </ContentContainer>
   </div>
